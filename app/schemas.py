@@ -72,6 +72,7 @@ class SearchResult(BaseModel):
     restaurants: list[SearchHit]
     hidden_for_diet_or_allergy: int = Field(description="Matching dishes left out because they are unsafe for this user")
     note: str
+    suggestions: list[SearchHit] = Field([], description="Other safe dishes to offer when nothing matched")
 
 
 class Menu(BaseModel):
