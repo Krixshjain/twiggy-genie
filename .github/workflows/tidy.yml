@@ -15,6 +15,8 @@ jobs:
           git rm -q app/README.md app/conftest.py app/dishes.json app/download "app/download (1)" app/intents.json app/pytest.ini app/requirements-dev.txt app/requirements.txt app/restaurants.json app/test_genie.py app/test_twiggy.py
           git mv conftest.py test_genie.py tests/
           git mv -f test_twiggy.py tests/
+          sed -i 's/    threading.Thread(target=server.run, daemon=True).start()/    thread = threading.Thread(target=server.run, daemon=True)\n    thread.start()/; s/    server.should_exit = True/    server.should_exit = True\n    thread.join(10)  # let the server stop before Python exits/' tests/conftest.py
+          git add tests/conftest.py
       - name: Apply the Genie fixes
         run: |
           cat > /tmp/fixes.patch <<'PATCH'
