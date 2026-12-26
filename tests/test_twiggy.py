@@ -92,6 +92,13 @@ def test_repeated_wrong_passwords_are_blocked(http):
     assert codes == [401] * 10 + [429]
 
 
+def test_demo_logins_work(http):
+    for name, diet in [("veg", "veg"), ("jain", "jain"), ("nonveg", "nonveg")]:
+        r = http.post("/api/auth/login", json={"email": f"{name}@demo.twiggy", "password": "twiggy-demo"})
+        me = http.get("/api/me", headers={"Authorization": f"Bearer {r.json()['token']}"}).json()
+        assert me["diet"] == diet
+
+
 def test_users_cannot_see_each_other(user):
     a, b = user(), user()
     a("add_to_cart", dish_id="D0001")
