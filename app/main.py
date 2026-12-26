@@ -32,7 +32,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
                    expose_headers=["Mcp-Session-Id", "WWW-Authenticate"])
 
 STATUS = {"NOT_FOUND": 404, "NOT_IN_CART": 404, "BAD_LOGIN": 401, "INVALID_DIET": 422, "INVALID_CITY": 422,
-          "INVALID_QUANTITY": 422}
+          "INVALID_QUANTITY": 422, "TOO_MANY_ATTEMPTS": 429}
 
 
 @app.exception_handler(RuleError)
@@ -51,7 +51,7 @@ def current_user(authorization: Annotated[str | None, Header()] = None) -> str:
 Me = Annotated[str, Depends(current_user)]
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     return {"ok": True}
 
@@ -74,6 +74,12 @@ def login(body: Login):
     return {"token": auth.login(body.email, body.password)}
 
 
+@app.post("/api/auth/logout")
+def logout(me: Me, authorization: Annotated[str, Header()]):
+    auth.logout(authorization.partition(" ")[2].strip())
+    return {"ok": True}
+
+
 @app.get("/api/me")
 def read_profile(me: Me) -> ProfileOut:
     return service.get_profile(me)
@@ -82,7 +88,7 @@ def read_profile(me: Me) -> ProfileOut:
 @app.put("/api/me")
 def update_profile(body: Profile, me: Me) -> ProfileOut:
     with Session.begin() as s:
-        auth.apply_profile(s.get(User, me), body)
+        auth.update_profile(s.get(User, me, with_for_update=True), body)
     return service.get_profile(me)
 
 
@@ -212,7 +218,7 @@ async def order_events(order_id: str, me: Me):
     return stream(changes(order))
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def home():
     return FileResponse(Path(__file__).resolve().parent / "index.html")
 
