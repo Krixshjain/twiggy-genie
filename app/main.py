@@ -214,7 +214,7 @@ async def order_events(order_id: str, me: Me):
 
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse(Path(__file__).resolve().parent.parent / "web" / "index.html")
+    return FileResponse(Path(__file__).resolve().parent / "index.html")
 
 
 app.mount("/", mcp_app)  # last, so /api and /docs win; the MCP endpoint is exactly /mcp
