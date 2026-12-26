@@ -133,6 +133,10 @@ def test_old_price_limit_does_not_block_a_later_request(chat):
     assert kinds(e, "preview")[0]["preview"]["cart"]["total"] == 686
 
 
+def test_empty_llm_reply_is_retried(chat):
+    assert words(chat()("any dosa", "", "Here you go.")) == "Here you go."
+
+
 def test_falls_back_to_the_next_model(chat):
     e = chat()("any dosa", 429, "What do you feel like?")
     assert words(e) == "What do you feel like?" and kinds(e, "done")[0]["models"] == ["two"]
