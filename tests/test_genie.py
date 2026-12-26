@@ -133,6 +133,12 @@ def test_old_price_limit_does_not_block_a_later_request(chat):
     assert kinds(e, "preview")[0]["preview"]["cart"]["total"] == 686
 
 
+def test_search_sends_dish_cards_to_the_page(chat):
+    cards = kinds(chat(diet="veg")("any dish", ("search_restaurants", {}), "Pick one."), "options")[0]["dishes"]
+    assert len(cards) == 5 == len({c["name"].split(" (")[0] for c in cards})
+    assert {c["veg_type"] for c in cards} == {"veg"}
+
+
 def test_llm_is_told_when_a_restaurant_is_closed(chat):
     chat()("order from Spice Junction 13", ("get_menu", {"restaurant_id": "R013"}), "It is closed.")
     assert "CLOSED" in SEEN[1]["messages"][-1]["content"]
