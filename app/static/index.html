@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<meta name="description" content="Order food by chat or voice. Genie checks every dish against your diet and allergies.">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+
+<div class="empty" id="boot"><p id="bootText">Loading Twiggy Genie</p><button class="btn" id="bootRetry" hidden>Try again</button></div>
+
+<div class="auth" id="auth" hidden>
+  <div class="poster">
+    <div>
+      <h2>Say what you're craving</h2>
+      <p>Genie finds the dish, checks it against your diet and allergies, and orders only when you say yes.</p>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+  <div class="sheet">
+    <h1 id="authTitle">Create your account</h1>
+    <p class="muted" id="authLead">It takes a minute, and keeps unsafe dishes out of your cart.</p>
+    <form class="stack" id="authForm">
+      <label>Email<input class="field" name="email" type="email" required autocomplete="email"></label>
+      <label>Password<input class="field" name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <div class="stack" id="joinFields" style="display:grid;gap:14px"></div>
+      <p class="bad" id="authError" role="alert"></p>
+      <button class="btn go" id="authGo">Create account</button>
+    </form>
+    <div><button class="link" id="authSwap">I already have an account</button></div>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <nav class="side" id="side" aria-label="Main">
+    <div class="brand"><img src="/static/logo.svg" width="30" height="30" alt="">Twiggy Genie</div>
+    <button class="btn go" id="newChat" data-icon="plus">New chat</button>
+    <button class="nav" data-go="chat" data-icon="chat">Chat</button>
+    <button class="nav" data-go="explore" data-icon="search">Explore</button>
+    <button class="nav" data-go="orders" data-icon="bag">Orders<b id="orderCount" hidden></b></button>
+    <button class="nav" data-go="profile" data-icon="user">Profile</button>
+    <div class="past" id="past" hidden><h2>Recent orders</h2><div id="pastList"></div></div>
+    <div class="me" style="margin-top:auto">
+      <span class="avatar" id="avatar" aria-hidden="true"></span>
+      <button class="btn square" id="aloud" data-icon="sound" aria-pressed="false" aria-label="Read replies aloud" title="Read replies aloud"></button>
+      <button class="btn square" id="logout" data-icon="exit" aria-label="Log out" title="Log out"></button>
+    </div>
+  </nav>
+
+  <main class="panel">
+    <header class="bar">
+      <button class="btn square only-small" id="openSide" data-icon="menu" aria-label="Open menu"></button>
+      <button class="btn square" id="back" data-icon="back" aria-label="Back to Explore" hidden></button>
+      <h1 id="title">New order</h1>
+      <span class="tail" id="tail"></span>
+      <button class="btn only-medium" id="openBasket" data-icon="cart">Cart<span id="cartCount"></span></button>
+    </header>
+
+    <section class="view" id="view-chat">
+      <div class="scroll log" id="log" aria-live="polite"></div>
+      <form class="compose" id="compose">
+        <input id="text" placeholder="What would you like to eat?" aria-label="Message to Genie" autocomplete="off" maxlength="2000">
+        <div>
+          <div class="chips" id="chips"></div>
+          <button type="button" class="round" id="send" aria-label="Speak"></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="view" id="view-explore" hidden><div class="scroll">
+      <form class="search" id="exploreForm">
+        <input class="field" id="query" type="search" placeholder="Search a dish or restaurant" aria-label="Search a dish or restaurant">
+        <select class="field" id="sort" aria-label="Sort by">
+          <option value="rating">Top rated</option><option value="eta">Fastest</option><option value="price">Lowest price</option>
+        </select>
+      </form>
+      <div class="filters" id="cuisines" role="group" aria-label="Cuisine"></div>
+      <div class="filters" id="limits" role="group" aria-label="Filters"></div>
+      <div id="places"></div>
+    </div></section>
+
+    <section class="view" id="view-menu" hidden><div class="scroll"><div class="list" id="menu"></div></div></section>
+    <section class="view" id="view-orders" hidden><div class="scroll"><div class="list" id="orders"></div></div></section>
+    <section class="view" id="view-profile" hidden><div class="scroll">
+      <form class="stack" id="profileForm">
+        <div class="stack" id="profileFields" style="display:grid;gap:14px"></div>
+        <p class="bad" id="profileError" role="alert"></p>
+        <div><button class="btn go">Save profile</button></div>
+      </form>
+    </div></section>
+  </main>
+
+  <aside class="panel basket" aria-label="Cart and order tracking">
+    <header class="bar"><h2>Your cart</h2><button class="btn square only-medium" id="closeBasket" data-icon="close" aria-label="Close cart" style="margin-left:auto"></button></header>
+    <div class="scroll">
+      <section id="cart"></section>
+      <section id="track" hidden></section>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<dialog id="ask" aria-labelledby="askTitle">
+  <h2 id="askTitle"></h2>
+  <p class="muted" id="askText"></p>
+  <div class="acts"><button class="btn go" id="askYes"></button><button class="btn" id="askNo">Keep my cart</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
