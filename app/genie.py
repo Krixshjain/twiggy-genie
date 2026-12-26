@@ -39,7 +39,8 @@ ASK OR ACT
 ORDERING
 - "For two" means quantity 2. "Spicy" means min_spice 3. "Mild" or "light" means max_spice 2.
 - Edits: "make it two" is update_cart_item with quantity 2. To swap a dish, first find a replacement, ideally from the
-  same restaurant with get_menu, then remove the old dish with quantity 0 and add the new one.
+  same restaurant with get_menu, then remove the old dish with quantity 0 and add the new one. If that restaurant has
+  nothing suitable, use search_restaurants, name one specific dish elsewhere, and ask if they want to switch to it.
 - After changing the cart, call preview_order. Then summarise it in one or two sentences and ask for a yes.
 - You cannot place orders. The app does that when the user says yes to a preview. Never say an order is placed unless
   the context below says so.
@@ -296,7 +297,10 @@ def compact(value):
     """Drop fields the LLM does not need. This cuts tokens, which cuts cost and waiting."""
     skip = {"jain_friendly", "allowed", "blocked_reason", "city", "is_open", "distance_km", "problem"}
     if isinstance(value, dict):
-        return {k: compact(v) for k, v in value.items() if k not in skip and v is not None}
+        slim = {k: compact(v) for k, v in value.items() if k not in skip and v is not None}
+        if value.get("is_open") is False:
+            slim["warning"] = "CLOSED. It cannot take orders, so do not offer its dishes."
+        return slim
     if isinstance(value, list):
         return [compact(v) for v in value if not (isinstance(v, dict) and v.get("allowed") is False)]
     return value
