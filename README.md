@@ -88,6 +88,14 @@ Failures:
 | `PUBLIC_URL` | Live URL. Optional on Render, which provides its own |
 | `SIM_SPEED` | Delivery simulator speed. Default 10: a 40 minute delivery takes 4 minutes |
 
+## How this was built
+
+Built with Claude, as the rules allow. Claude wrote most of the code, tests and documentation.
+
+I set up the GitHub repo, Render hosting, Neon database and Gemini key, worked through the first deployments, tested
+sign-up and ordering on the live app, chose the visual direction, and decided what to prioritise, including repeated
+checks against the scoring criteria.
+
 ## Decisions
 
 - Genie's LLM is never given `place_order`. Code calls it, and only when the message after a preview is a plain yes.
