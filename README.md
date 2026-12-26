@@ -21,6 +21,21 @@ curl -X POST https://twiggy-genie-616v.onrender.com/api/eval/token \
 2. Connect any Streamable HTTP client to `https://twiggy-genie-616v.onrender.com/mcp` with the header
    `Authorization: Bearer YOUR_TOKEN`. For MCP Inspector, run `npx @modelcontextprotocol/inspector`.
 
+   Cursor (`~/.cursor/mcp.json`):
+
+```json
+{"mcpServers": {"twiggy": {"url": "https://twiggy-genie-616v.onrender.com/mcp",
+  "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
+```
+
+   Claude Desktop (`claude_desktop_config.json`, needs Node.js):
+
+```json
+{"mcpServers": {"twiggy": {"command": "npx",
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-616v.onrender.com/mcp", "--header", "Authorization:${AUTH}"],
+  "env": {"AUTH": "Bearer YOUR_TOKEN"}}}}
+```
+
 Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `update_cart_item`, `view_cart`, `preview_order`,
 `place_order`, `track_order`, `cancel_order`.
 
