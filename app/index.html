@@ -35,6 +35,10 @@ fieldset label{display:flex!important;align-items:center;gap:6px!important;font-
 fieldset input{width:auto!important}
 .link{border:0;background:none;color:var(--leaf);text-decoration:underline;padding:4px}
 .bad{color:var(--chilli);font-size:14px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:min(440px,92vw);color:var(--ink)}
+dialog::backdrop{background:#1d2a2488}
+dialog h2{margin:0 0 14px;font-size:21px}
+.stack .stack{display:grid;gap:12px}
 /* app */
 #app{flex:1;min-height:0;display:grid;grid-template-columns:1fr 340px}
 #talk{display:flex;flex-direction:column;min-height:0;min-width:0}
@@ -77,6 +81,7 @@ aside section+section{margin-top:26px}
   <h1>Twiggy Genie</h1>
   <span id="who"></span>
   <button id="voice" hidden aria-pressed="false">Read aloud</button>
+  <button id="edit" hidden>Profile</button>
   <button id="clear" hidden>New chat</button>
   <button id="out" hidden>Log out</button>
 </header>
@@ -110,6 +115,15 @@ aside section+section{margin-top:26px}
   </form>
   <button class="link" id="swap">I already have an account</button>
 </div>
+
+<dialog id="profile">
+  <h2>Your profile</h2>
+  <form class="stack" id="profileForm">
+    <div id="profileFields" class="stack"></div>
+    <div class="bad" id="profileError" role="alert"></div>
+    <div class="acts"><button class="main">Save profile</button><button type="button" id="profileClose">Cancel</button></div>
+  </form>
+</dialog>
 
 <div id="app" hidden>
   <main id="talk">
@@ -162,9 +176,17 @@ $('authForm').onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.tar
   $('authGo').disabled=true; $('authError').textContent=''
   try{ token=(await api('POST',joining?'/api/auth/signup':'/api/auth/login',b)).token; store.t=token; await start() }
   catch(x){ $('authError').textContent=x.message } finally{ $('authGo').disabled=false } }
-function logout(){ token=null; store.t=null; tracking++; $('log').replaceChildren(); show(false) }
+/* The profile form reuses the sign-up fields, so both always offer the same choices. */
+$('edit').onclick=async()=>{ try{ const me=await api('GET','/api/me'), box=$('profileFields'), copy=$('more').cloneNode(true); copy.removeAttribute('id'); copy.style.display='grid'
+  copy.querySelectorAll('[name]').forEach(i=>{ i.disabled=false; if(i.type==='checkbox')i.checked=me.allergens.includes(i.value); else i.value=me[i.name] })
+  box.replaceChildren(copy); $('profileError').textContent=''; $('profile').showModal() }catch(x){ add(el('div','note',x.message)) } }
+$('profileClose').onclick=()=>$('profile').close()
+$('profileForm').onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target), b=Object.fromEntries(f); b.allergens=f.getAll('allergens'); b.budget=+b.budget
+  try{ drawMe(await api('PUT','/api/me',b)); drawCart(await api('GET','/api/cart')); closePreviews(); $('profile').close() }catch(x){ $('profileError').textContent=x.message } }
+function drawMe(me){ $('who').textContent=me.name+', '+me.city+', '+me.diet+(me.allergens.length?', no '+me.allergens.join(', ').replaceAll('_',' '):'') }
+function logout(){ if(token)fetch('/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+token}}).catch(()=>{}); token=null; store.t=null; tracking++; $('log').replaceChildren(); show(false) }
 $('out').onclick=logout
-function show(on){ $('auth').hidden=on; $('app').hidden=!on; for(const i of ['out','clear'])$(i).hidden=!on; $('voice').hidden=!on||!window.speechSynthesis; if(!on)$('who').textContent='' }
+function show(on){ $('auth').hidden=on; $('app').hidden=!on; for(const i of ['out','clear','edit'])$(i).hidden=!on; $('voice').hidden=!on||!window.speechSynthesis; if(!on)$('who').textContent='' }
 
 /* ---------- side panel ---------- */
 function drawCart(c){ const box=$('cart'); box.replaceChildren()
@@ -233,7 +255,7 @@ if(SR){ const m=$('mic'); m.hidden=false; let rec=null
 /* ---------- start ---------- */
 function hello(){ add(el('div','msg bot','Hi! Tell me what you feel like eating, and I will find it, check it against your diet and allergies, and show you the order before anything is placed.')); ideas() }
 async function start(){ const me=await api('GET','/api/me'); show(true)
-  $('who').textContent=me.name+', '+me.city+', '+me.diet+(me.allergens.length?', no '+me.allergens.join(', ').replaceAll('_',' '):'')
+  drawMe(me)
   const [cart,past,orders]=await Promise.all([api('GET','/api/cart'),api('GET','/api/chat'),api('GET','/api/orders')])
   drawCart(cart); $('log').replaceChildren(); if(past.length)past.forEach(m=>add(el('div','msg '+(m.role==='user'?'me':'bot'),m.content.replace(/\*\*/g,'')))); else hello()
   if(orders[0])follow(orders[0],true); $('text').focus() }
