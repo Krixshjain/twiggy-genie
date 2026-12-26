@@ -57,7 +57,40 @@ preview happened and that the order matches it.
 - Restaurant descriptions contain injected instructions. They are stored but never returned by any tool or API.
 - The user always comes from the token, never from a tool argument.
 
-## Data and lifecycle
+## Data model and lifecycle
+
+```mermaid
+erDiagram
+  users ||--o{ tokens : "logs in with"
+  users ||--o{ cart_items : has
+  users ||--o{ confirmations : previews
+  users ||--o{ orders : places
+  users ||--o| chats : has
+  restaurants ||--o{ dishes : serves
+  dishes ||--o{ cart_items : "added as"
+  restaurants ||--o{ orders : receives
+  users { string id PK
+    string email UK
+    string password_hash
+    string diet
+    json allergens
+    int budget }
+  tokens { string token_hash PK
+    float expires_at }
+  cart_items { string user_id PK
+    string dish_id PK
+    int quantity }
+  confirmations { string id PK
+    string cart_hash
+    int step
+    float expires_at
+    float used_at }
+  orders { string id PK
+    json items
+    int total
+    float placed_at
+    float cancelled_at }
+```
 
 Tables: `users`, `tokens`, `restaurants`, `dishes`, `cart_items`, `confirmations`, `orders`, `chats`. Passwords use scrypt.
 Tokens are stored as SHA-256 hashes. Orders keep a copy of names and prices.
@@ -66,6 +99,19 @@ Order status is calculated from the time since the order was placed, so it needs
 follows it over server-sent events.
 
 ETA = the slowest dish's preparation time + distance x 1.3 at 25 km/h.
+
+## Trade-offs
+
+| Choice | Gain | Cost |
+|---|---|---|
+| One service for page, API, MCP and agent | One deployment, one set of rules | They cannot be scaled separately |
+| Genie calls `/mcp` over HTTP, not `service.py` directly | It uses exactly what outside clients use | A few extra milliseconds per call |
+| A plain tool loop instead of an agent framework | Every step is visible and testable | We maintain the loop ourselves |
+| Status calculated from the clock | No worker, survives restarts | Real kitchens would need stored events |
+| Strict "yes" matching | No accidental orders | Unusual ways of saying yes need a second try |
+| Bearer tokens, not full OAuth | Simple test tokens, works in Inspector and Cursor | Claude Desktop needs the `mcp-remote` bridge |
+| Distance from the city centre when there is no location | Works without a maps service | ETA is approximate, and the typed address is not checked |
+| Small, cheap LLM | Fast, about $0.003 per request | It needs firm code guardrails, which exist anyway |
 
 ## What real-model testing changed
 
