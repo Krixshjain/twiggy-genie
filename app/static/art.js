@@ -25,7 +25,13 @@ const paneer = (x, y, t) => box(x, y, 15, 15, 3, '#fff3d6', t) + box(x + 2, y + 
 const meat = (x, y, t, c = '#b4551f') => '<ellipse cx="' + x + '" cy="' + y + '" rx="12" ry="8" fill="' + c + '" transform="rotate(' + t + ' ' + x + ' ' + y + ')"/>' + line('M' + (x - 5) + ' ' + (y - 2) + 'l8 -2', '#ffffff55', 2)
 const ball = (x, y, r, c) => circle(x, y, r, c) + circle(x - r / 3, y - r / 3, r / 4, '#ffffff88')
 
+const biryani = bowl('#9a5a2a', '#f3c65a') + grains(['#fff0c2', '#f7a72f', '#ffe08a'])
+const egg = (x, y) => ball(x, y, 10, '#fffaf0') + circle(x, y, 4.5, '#f3a81f')
+
 const DRAW = {
+  vegbiryani: biryani + [[44, 50], [76, 48], [62, 76]].map(p => ball(p[0], p[1], 7, '#6fae4c')).join('') + box(52, 56, 14, 6, 3, '#f28c28', 30) + box(74, 66, 14, 6, 3, '#f28c28', -40) + herbs,
+  paneerbiryani: biryani + paneer(38, 42, 14) + paneer(66, 46, -20) + paneer(50, 70, 32) + herbs,
+  eggbiryani: biryani + egg(46, 50) + egg(74, 54) + egg(58, 80) + herbs,
   dosa: plate + path('M18 80Q48 30 100 40Q110 48 100 57Q62 62 36 94Q18 96 18 80Z', '#d98a2b') + path('M24 80Q52 40 98 45Q66 54 34 88Z', '#f0b454') + line('M40 74Q60 54 84 49', '#c4761f', 2) + circle(76, 82, 12, '#fff') + circle(76, 82, 9, '#79b657') + circle(98, 74, 9, '#fff') + circle(98, 74, 6.5, '#d8452b'),
   idli: plate + ball(46, 50, 16, '#fffdf6') + ball(74, 48, 16, '#fffaf0') + ball(50, 78, 16, '#fffdf6') + circle(80, 80, 14, '#8d8d93') + circle(80, 80, 11, '#d9772b') + leaf(80, 78, 20),
   vada: plate + [[46, 48], [76, 54], [54, 80]].map(p => circle(p[0], p[1], 11, 'none', 'stroke="#c77a28" stroke-width="11"') + circle(p[0], p[1], 14, 'none', 'stroke="#e7a550" stroke-width="2"')).join('') + circle(86, 82, 11, '#fff') + circle(86, 82, 8, '#eef3e4'),
@@ -33,7 +39,7 @@ const DRAW = {
   curry: bowl('#2b2b30', '#d9541e') + meat(48, 50, 20) + meat(74, 54, -30) + meat(56, 76, -10) + line('M32 64q14 -8 28 0t28 -2', '#ffd9a8', 3) + herbs,
   dal: bowl('#8d8d93', '#6b2f1c') + circle(60, 62, 30, '#7d3a22') + line('M42 58q18 -16 36 0t-18 18t-10 -14', '#ffe9cf', 4) + herbs,
   chicken: bowl('#2b2b30', '#7a2412') + meat(46, 50, 30, '#a8401a') + meat(74, 52, -20, '#b84c1f') + meat(60, 76, 5, '#a8401a') + line('M40 74l8 -4M76 72l7 5', '#e8351f', 4) + herbs,
-  biryani: bowl('#9a5a2a', '#f3c65a') + grains(['#fff0c2', '#f7a72f', '#ffe08a']) + meat(48, 54, 25) + meat(74, 70, -25) + ball(72, 44, 8, '#fffaf0') + circle(72, 44, 3.5, '#f3a81f') + herbs,
+  biryani: biryani + meat(46, 50, 25) + meat(74, 56, -25) + meat(56, 78, 5) + herbs,
   rice: bowl('#e9e4da', '#fff7e2') + grains(['#ffffff', '#f3e3b0', '#e7c766']) + leaf(48, 52, 10) + leaf(72, 72, 60) + leaf(70, 46, -30),
   friedrice: bowl('#22222a', '#e39a35') + grains(['#ffe3a1', '#d8452b', '#fff3d0', '#5fa84d', '#f3b13e']) + line('M88 14L52 66M98 20L60 70', '#7a3b1c', 3.5),
   noodles: bowl('#22222a', '#c86a1f') + [0, 1, 2, 3, 4, 5].map(i => line('M' + (28 + i * 2) + ' ' + (44 + i * 7) + 'q12 -12 24 0t24 0t' + (16 - i) + ' -2', i % 2 ? '#ffd98c' : '#f3b84e', 4)).join('') + leaf(50, 60, 40) + leaf(74, 76, -20) + line('M88 14L52 62M98 20L60 66', '#7a3b1c', 3.5),
@@ -59,7 +65,8 @@ const DRAW = {
 // The first match wins, so specific names come before general ones.
 const DISHES = [
   [/dosa/, 'dosa', '#1f6f5c'], [/idli/, 'idli', '#2456a6'], [/medu vada/, 'vada', '#7a2f8f'], [/upma|lemon rice/, 'rice', '#d9601f'],
-  [/khichdi|jeera/, 'rice', '#3b7a3f'], [/paneer biryani|biryani/, 'biryani', '#8f1f3f'], [/fried rice/, 'friedrice', '#b3261e'],
+  [/khichdi|jeera/, 'rice', '#3b7a3f'], [/paneer biryani/, 'paneerbiryani', '#5a2ca0'], [/veg dum biryani/, 'vegbiryani', '#1f6f5c'],
+  [/egg biryani/, 'eggbiryani', '#2456a6'], [/biryani/, 'biryani', '#8f1f3f'], [/fried rice/, 'friedrice', '#b3261e'],
   [/noodle/, 'noodles', '#5b2bb5'], [/manchurian/, 'manchurian', '#e0a21a'], [/salad/, 'salad', '#ef7f5a'], [/chikki/, 'chikki', '#0f6d8c'],
   [/chilli paneer/, 'paneer', '#125e4d'], [/paneer/, 'paneer', '#5a2ca0'], [/dal/, 'dal', '#e08a1e'], [/paratha/, 'bread', '#a32650'],
   [/bhature/, 'bhature', '#1d6fa5'], [/vada pav|pav bhaji|dabeli/, 'bun', '#c0322b'], [/pani puri/, 'puri', '#1e7f8a'],
