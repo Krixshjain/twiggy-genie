@@ -95,7 +95,8 @@ svg.icon { width: 19px; height: 19px; flex: none; fill: none; stroke: currentCol
 .card .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 10px; background: #0b0b0ccc; font-size: 13px; line-height: 1.4; }
 .card .info strong { display: block; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card .info span { display: block; color: #d5d5da; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.star { color: var(--amber); }
+.star, .card .info .star { color: var(--amber); }
+.card .info span, .bar .tail { white-space: pre; }
 .veg { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border: 1.5px solid #46c35a; border-radius: 3px; background: #fff; }
 .veg::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1e9e36; }
 .veg.egg { border-color: #d99a1c; } .veg.egg::after { background: #d99a1c; }
@@ -125,7 +126,9 @@ svg.icon { width: 19px; height: 19px; flex: none; fill: none; stroke: currentCol
 .search .field { flex: 1 1 240px; width: auto; }
 .search select.field { flex: 0 1 190px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.filters .chip { background: var(--raised); }
+.filters .chip:not([aria-pressed=true]) { background: var(--raised); }
+.dish .btn, .order .btn, .ticket .btn:not(.go), .qty button { background: #3a3a41; }
+.dish .btn:hover:not(:disabled), .order .btn:hover:not(:disabled), .ticket .btn:hover:not(.go) { background: #4a4a52; }
 .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 14px; }
 .list { display: grid; gap: 10px; }
 .dish { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px; border-radius: 12px; background: var(--raised); }
@@ -172,8 +175,8 @@ form.stack .picks label { display: block; cursor: pointer; }
 .poster { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 40px; background: linear-gradient(150deg, #262627 10%, #3f5a3f 75%, #2c3f2d); }
 .poster h2 { font-size: clamp(32px, 4.2vw, 56px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; max-width: 11ch; }
 .poster p { font-size: 17px; max-width: 36ch; margin-top: 14px; color: #dfe8de; }
-.fan { display: flex; gap: 16px; width: 1000px; transform: rotate(-7deg) translate(-10px, 30px); }
-.fan .card { width: 172px; flex: none; pointer-events: none; }
+.fan { display: flex; gap: 16px; width: 1500px; transform: rotate(-7deg) translate(-16px, 26px); }
+.fan .card { width: clamp(180px, 19vw, 290px); flex: none; pointer-events: none; }
 .sheet { display: grid; place-content: center; grid-template-columns: minmax(0, 440px); padding: 36px 24px; }
 .sheet h1 { font-size: 27px; margin-bottom: 4px; }
 .sheet form { margin: 22px 0 14px; }
@@ -182,7 +185,7 @@ form.stack .picks label { display: block; cursor: pointer; }
 dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); padding: 24px; width: min(400px, 92vw); }
 dialog::backdrop { background: #000000a6; }
 dialog h2 { font-size: 19px; margin-bottom: 6px; }
-.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 9; background: #fff; color: var(--black); border-radius: 12px; padding: 10px 18px; font-weight: 500; max-width: 90vw; }
+.toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 9; background: #fff; color: var(--black); border-radius: 12px; padding: 10px 18px; font-weight: 500; max-width: 90vw; }
 .scrim { display: none; }
 
 @media (max-width: 1180px) {
