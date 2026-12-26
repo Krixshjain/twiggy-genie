@@ -1,0 +1,14 @@
+name: Uptime
+# Checks that the live app and its MCP endpoint answer. GitHub may run it later than scheduled.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "3-59/7 * * * *"
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl -fsS --retry 6 --retry-delay 15 --retry-all-errors https://twiggy-genie-616v.onrender.com/api/health
+      - run: test "$(curl -s -o /dev/null -w '%{http_code}' -X POST https://twiggy-genie-616v.onrender.com/mcp)" = 401
