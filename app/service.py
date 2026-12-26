@@ -164,7 +164,12 @@ def search(user_id: str, query: str = "", cuisine: str | None = None, veg_only: 
         hits = [SearchHit(**_restaurant_out(g[0][1], user), matching_dish_count=len(g),
                           top_dishes=[_dish_out(d, travel[r.id]) for d, r in g[:3]])
                 for g in list(grouped.values())[:max(1, min(limit, 20))]]
-        return SearchResult(restaurants=hits, hidden_for_diet_or_allergy=hidden, note=note)
+    suggestions = []
+    if not hits and (words or cuisine):
+        # Give the agent real dishes to offer, so it has no reason to invent any.
+        suggestions = search(user_id, "", None, veg_only, max_price, min_rating, max_eta_minutes, min_spice, max_spice,
+                             exclude_allergens, sort_by, 3).restaurants
+    return SearchResult(restaurants=hits, hidden_for_diet_or_allergy=hidden, note=note, suggestions=suggestions)
 
 
 def get_menu(user_id: str, restaurant_id: str) -> Menu:
