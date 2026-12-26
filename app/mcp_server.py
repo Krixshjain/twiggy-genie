@@ -86,9 +86,11 @@ def get_menu(restaurant_id: Annotated[str, Field(description="Restaurant id such
 @tool
 def add_to_cart(dish_id: DishId, quantity: Annotated[int, Field(ge=1, le=50)] = 1,
                 replace_cart: Annotated[bool, Field(description="Empty a cart from another restaurant first. "
-                                                                "Only after the user agrees.")] = False) -> Cart:
+                                                                "Only after the user agrees.")] = False,
+                exclude_allergens: Annotated[list[str] | None, Field(
+                    description="Extra allergens the user mentioned that are not in their profile")] = None) -> Cart:
     """Add a dish. Refused if it breaks the user's diet or allergens, or if the restaurant is closed."""
-    return service.add_to_cart(me(), dish_id, quantity, replace_cart)
+    return service.add_to_cart(me(), dish_id, quantity, replace_cart, exclude_allergens)
 
 
 @tool

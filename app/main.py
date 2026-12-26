@@ -1,13 +1,17 @@
 """One web app: REST API under /api, MCP server at /mcp."""
+import asyncio
 import contextlib
+import json
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from . import auth, service
+from . import auth, genie, service
 from .db import Session, User
 from .mcp_server import mcp, mcp_app
 from .rules import RuleError
@@ -153,6 +157,64 @@ def track(order_id: str, me: Me) -> OrderOut:
 @app.post("/api/orders/{order_id}/cancel")
 def cancel(order_id: str, me: Me) -> OrderOut:
     return service.cancel_order(me, order_id)
+
+
+# ---------- Genie ----------
+
+class ChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+
+
+def sse(event: dict) -> str:
+    return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+
+def stream(events) -> StreamingResponse:
+    async def body():
+        async for event in events:
+            yield sse(event)
+    return StreamingResponse(body(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.post("/api/chat")
+async def chat(body: ChatIn, me: Me, authorization: Annotated[str, Header()]):
+    token = authorization.partition(" ")[2].strip()  # Genie calls /mcp as this user, with their own token
+    return stream(genie.run_turn(me, token, body.message))
+
+
+@app.get("/api/chat")
+def chat_history(me: Me):
+    return genie.load_chat(me)[0]
+
+
+@app.delete("/api/chat")
+def reset_chat(me: Me):
+    genie.save_chat(me, [], {})
+    return {"ok": True}
+
+
+@app.get("/api/orders/{order_id}/events")
+async def order_events(order_id: str, me: Me):
+    """Live tracking: pushes an event each time the order status changes."""
+    order = await run_in_threadpool(service.track_order, me, order_id)
+
+    async def changes(order):
+        last = None
+        while True:
+            if order.status != last:
+                last = order.status
+                yield {"type": "status", "order": order.model_dump()}
+            if last in ("DELIVERED", "CANCELLED"):
+                return
+            await asyncio.sleep(2)
+            order = await run_in_threadpool(service.track_order, me, order_id)
+    return stream(changes(order))
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).resolve().parent.parent / "web" / "index.html")
 
 
 app.mount("/", mcp_app)  # last, so /api and /docs win; the MCP endpoint is exactly /mcp

@@ -187,13 +187,15 @@ def view_cart(user_id: str) -> Cart:
         return _load_cart(s, _user(s, user_id))[0]
 
 
-def add_to_cart(user_id: str, dish_id: str, quantity: int = 1, replace_cart: bool = False) -> Cart:
+def add_to_cart(user_id: str, dish_id: str, quantity: int = 1, replace_cart: bool = False,
+                exclude_allergens: list[str] | None = None) -> Cart:
     with Session.begin() as s:
         user, dish = _user(s, user_id), s.get(Dish, dish_id.strip().upper())
         if not dish:
             raise RuleError("NOT_FOUND", f"No dish with id {dish_id}.")
         _check_restaurant(s.get(Restaurant, dish.restaurant_id), user)
-        blocked = rules.why_blocked(user.diet, user.allergens, dish)
+        avoid = sorted(set(user.allergens) | set(rules.clean_allergens(exclude_allergens or [])))
+        blocked = rules.why_blocked(user.diet, avoid, dish)
         if blocked:
             raise RuleError(*blocked.split(": ", 1))
 
@@ -344,3 +346,15 @@ def list_orders(user_id: str, limit: int = 20) -> list[OrderOut]:
         rows = s.execute(select(Order, Restaurant.name).join(Restaurant).where(Order.user_id == user_id)
                          .order_by(Order.placed_at.desc()).limit(limit)).all()
         return [_order_out(o, name) for o, name in rows]
+
+
+def usual_dishes(user_id: str, limit: int = 3) -> list[dict]:
+    """Preference memory: the dishes this user has ordered most often."""
+    counts: dict[str, dict] = {}
+    for order in list_orders(user_id, 50):
+        if order.status != "CANCELLED":
+            for item in order.items:
+                seen = counts.setdefault(item.dish_id, {"dish_id": item.dish_id, "name": item.name,
+                                                        "restaurant": order.restaurant_name, "times_ordered": 0})
+                seen["times_ordered"] += 1
+    return sorted(counts.values(), key=lambda d: -d["times_ordered"])[:limit]

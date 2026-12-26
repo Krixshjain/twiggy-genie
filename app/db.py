@@ -94,6 +94,14 @@ class Confirmation(Base):
     used_at: Mapped[float | None]
 
 
+class Chat(Base):
+    """Genie's memory for one user: the conversation, plus facts the code (not the LLM) relies on."""
+    __tablename__ = "chats"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    messages: Mapped[list] = mapped_column(JSON)
+    state: Mapped[dict] = mapped_column(JSON)
+
+
 class Order(Base):
     __tablename__ = "orders"
     id: Mapped[str] = mapped_column(String(40), primary_key=True)
