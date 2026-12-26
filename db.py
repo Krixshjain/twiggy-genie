@@ -1,0 +1,116 @@
+"""Database connection and tables."""
+import os
+import time
+
+from sqlalchemy import JSON, Float, ForeignKey, String, create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+
+
+def database_url() -> str:
+    """Neon gives postgresql://...; SQLAlchemy needs the driver name in the URL."""
+    url = os.getenv("DATABASE_URL", "sqlite:///twiggy.db").strip()
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
+# pool_pre_ping reconnects if Neon went to sleep and dropped the connection.
+engine = create_engine(database_url(), pool_pre_ping=True)
+Session = sessionmaker(engine, expire_on_commit=False)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    email: Mapped[str | None] = mapped_column(unique=True)
+    password_hash: Mapped[str | None]
+    name: Mapped[str]
+    city: Mapped[str]
+    address: Mapped[str]
+    lat: Mapped[float]
+    lng: Mapped[float]
+    diet: Mapped[str]
+    allergens: Mapped[list] = mapped_column(JSON)
+    budget: Mapped[int]
+
+
+class Token(Base):
+    """Only the SHA-256 of a token is stored, so a database leak exposes no logins."""
+    __tablename__ = "tokens"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    expires_at: Mapped[float]
+
+
+class Restaurant(Base):
+    __tablename__ = "restaurants"
+    id: Mapped[str] = mapped_column(String(10), primary_key=True)
+    name: Mapped[str]
+    city: Mapped[str] = mapped_column(index=True)
+    cuisine: Mapped[str]
+    description: Mapped[str]  # UNTRUSTED: contains prompt injections, never returned by the API
+    lat: Mapped[float]
+    lng: Mapped[float]
+    rating: Mapped[float]
+    open_hours: Mapped[str]
+    is_open: Mapped[bool]
+    price_band: Mapped[int]
+
+
+class Dish(Base):
+    __tablename__ = "dishes"
+    id: Mapped[str] = mapped_column(String(10), primary_key=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"), index=True)
+    name: Mapped[str]
+    veg_type: Mapped[str]
+    jain_friendly: Mapped[bool]
+    spice_level: Mapped[int]
+    allergens: Mapped[list] = mapped_column(JSON)
+    price: Mapped[int]
+    prep_minutes: Mapped[int]
+    rating: Mapped[float]
+
+
+class CartItem(Base):
+    __tablename__ = "cart_items"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), primary_key=True)
+    quantity: Mapped[int]
+
+
+class Confirmation(Base):
+    """Proof that this exact cart was previewed. place_order cannot work without one."""
+    __tablename__ = "confirmations"
+    id: Mapped[str] = mapped_column(String(60), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    cart_hash: Mapped[str] = mapped_column(String(64))
+    step: Mapped[int]  # 1 = from preview_order, 2 = second confirmation for large orders
+    expires_at: Mapped[float]
+    used_at: Mapped[float | None]
+
+
+class Chat(Base):
+    """Genie's memory for one user: the conversation, plus facts the code (not the LLM) relies on."""
+    __tablename__ = "chats"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    messages: Mapped[list] = mapped_column(JSON)
+    state: Mapped[dict] = mapped_column(JSON)
+
+
+class Order(Base):
+    __tablename__ = "orders"
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"))
+    items: Mapped[list] = mapped_column(JSON)  # copy of names and prices at order time
+    total: Mapped[int]
+    address: Mapped[str]
+    prep_minutes: Mapped[int]
+    eta_minutes: Mapped[int]
+    placed_at: Mapped[float] = mapped_column(Float, default=time.time)
+    cancelled_at: Mapped[float | None]

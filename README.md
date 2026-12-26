@@ -2,6 +2,9 @@
 
 Order food from any AI assistant over MCP. Built with FastAPI, the official MCP Python SDK and Postgres.
 
+Open the live link, create an account and chat with Genie. It streams replies, shows every tool call, and supports
+voice (Chrome or Edge), Hinglish, live order tracking and "my usual".
+
 ## Connect to the MCP server
 
 1. Get a test token:
@@ -33,11 +36,16 @@ pytest
 | Variable | Meaning |
 |---|---|
 | `DATABASE_URL` | Postgres connection string from Neon |
+| `GEMINI_API_KEY` | Key from Google AI Studio, used by Genie |
+| `LLM_MODELS` | Models to try in order. Default: `gemini-3.5-flash-lite,gemini-3.1-flash-lite` |
+| `LLM_BASE_URL`, `LLM_API_KEY` | Optional: use any other OpenAI-compatible service |
 | `PUBLIC_URL` | Live URL. Optional on Render, which provides its own |
 | `SIM_SPEED` | Delivery simulator speed. Default 10: a 40 minute delivery takes 4 minutes |
 
 ## Decisions
 
+- Genie's LLM is never given `place_order`. Code calls it, and only when the message after a preview is a plain yes.
+- Allergens and price limits written in the chat are read by code and added to the tool calls.
 - `is_open` decides whether a restaurant takes orders. `open_hours` is stored but not enforced.
 - Travel time = straight-line distance x 1.3 at 25 km/h. Without coordinates, distance is measured from the city centre.
 - Restaurant descriptions contain prompt injections, so no tool or API returns them.
