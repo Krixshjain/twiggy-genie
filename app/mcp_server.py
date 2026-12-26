@@ -60,8 +60,8 @@ def tool(fn):
 def search_restaurants(
     query: Annotated[str, Field(description="Dish, cuisine or restaurant words, e.g. 'paneer biryani'. "
                                             "Put price, spice and time in the filters instead.")] = "",
-    cuisine: Annotated[Literal["South Indian", "Chinese", "Street Food", "Healthy", "North Indian", "Seafood",
-                               "Biryani", "Desserts"] | None, Field(description="Restaurant cuisine")] = None,
+    cuisine: Annotated[str | None, Field(description="One of: South Indian, Chinese, Street Food, Healthy, "
+                                                     "North Indian, Seafood, Biryani, Desserts")] = None,
     veg_only: bool = False,
     max_price: Annotated[int | None, Field(description="Highest dish price in rupees", ge=0)] = None,
     min_rating: Annotated[float | None, Field(description="Lowest restaurant rating", ge=0, le=5)] = None,
