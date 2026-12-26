@@ -1,0 +1,23 @@
+name: Live check
+# Connects to the live server with the official MCP Inspector and places one simulated order.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspector:
+    runs-on: ubuntu-latest
+    env:
+      BASE: https://twiggy-genie-616v.onrender.com
+    steps:
+      - name: Order through MCP Inspector
+        run: |
+          set -euo pipefail
+          TOKEN=$(curl -fsS --retry 5 --retry-all-errors -X POST "$BASE/api/eval/token" -H "Content-Type: application/json" \
+            -d '{"diet": "nonveg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}' | jq -r .token)
+          echo "::add-mask::$TOKEN"
+          inspect() { npx -y @modelcontextprotocol/inspector@2.21.0 --cli "$BASE/mcp" --transport http --header "Authorization: Bearer $TOKEN" "$@"; }
+          inspect --method tools/list | jq -r '.tools[].name'
+          inspect --method tools/call --tool-name add_to_cart --tool-arg dish_id=D0001 | jq '.structuredContent.total'
+          ID=$(inspect --method tools/call --tool-name preview_order | jq -r .structuredContent.confirmation_id)
+          inspect --method tools/call --tool-name place_order --tool-arg "confirmation_id=$ID" | jq -e '.structuredContent.result == "placed"'
