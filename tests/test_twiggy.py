@@ -1,4 +1,5 @@
 """Everything goes through the real HTTP app, and tool tests go through /mcp."""
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -49,6 +50,12 @@ def find(city="Bengaluru", **where):
 
 
 # ---------- auth ----------
+
+def test_the_page_and_its_files_load(http):
+    page = http.get("/").text
+    for file in re.findall(r'"(/static/[^"]+)"', page):
+        assert http.get(file).status_code == 200, file
+
 
 def test_mcp_needs_a_valid_token(http):
     for headers in ({}, {"Authorization": "Bearer wrong"}):
