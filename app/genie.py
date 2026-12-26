@@ -199,7 +199,7 @@ async def run_turn(user_id: str, token: str, text: str):
                     yield event
                 if result.get("result") == "placed":
                     order = result["order"]
-                    state = {}
+                    state = {"avoid": state["avoid"]}  # an allergy mentioned in this chat still counts
                     fallback = f"Your order from {order['restaurant_name']} is placed. Total ₹{order['total']}, " \
                                f"arriving in about {order['eta_minutes']} minutes."
                     yield {"type": "order", "order": order}
