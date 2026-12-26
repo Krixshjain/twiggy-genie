@@ -117,8 +117,24 @@ def test_large_order_needs_two_yeses(chat):
     assert kinds(say("yes"), "order")
 
 
+def test_vague_messages_get_a_question_not_a_guess(chat):
+    for text in ("something nice", "make it two"):
+        say = chat()
+        assert not kinds(say(text, "What do you feel like?"), "tool_call")
+        assert "tools" not in SEEN[0]
+        say("something nice", ("search_restaurants", {}), "How about a dosa?")  # it asks only once
+
+
+def test_old_price_limit_does_not_block_a_later_request(chat):
+    say = chat()
+    say("dosa under 350", ("add_to_cart", {"dish_id": "D0001"}), ("preview_order", {}), "Order?")
+    e = say("make it two", ("update_cart_item", {"dish_id": "D0001", "quantity": 2}),
+            ("preview_order", {"max_total": 350}), "₹686 now. Order?")
+    assert kinds(e, "preview")[0]["preview"]["cart"]["total"] == 686
+
+
 def test_falls_back_to_the_next_model(chat):
-    e = chat()("something nice", 429, "What do you feel like?")
+    e = chat()("any dosa", 429, "What do you feel like?")
     assert words(e) == "What do you feel like?" and kinds(e, "done")[0]["models"] == ["two"]
 
 

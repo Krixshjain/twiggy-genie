@@ -1,23 +1,18 @@
 """Everything goes through the real HTTP app, and tool tests go through /mcp."""
-import os
-import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-os.environ.setdefault("DATABASE_URL", f"sqlite:///{tempfile.mkdtemp()}/test.db")
-
+import httpx
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import select, update
 
 from app import service
 from app.db import Confirmation, Dish, Order, Restaurant, Session
-from app.main import app
 
 
 @pytest.fixture(scope="session")
-def http():
-    with TestClient(app) as client:
+def http(base):
+    with httpx.Client(base_url=base, timeout=30) as client:
         yield client
 
 

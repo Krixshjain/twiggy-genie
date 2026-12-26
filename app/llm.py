@@ -39,8 +39,10 @@ async def stream_chat(messages: list[dict], tools: list[dict]):
     async with httpx2.AsyncClient(timeout=60) as client:
         for attempt in range(2):
             for model in MODELS:
-                body = {"model": model, "messages": messages, "tools": tools, "stream": True, "temperature": 0.2,
+                body = {"model": model, "messages": messages, "stream": True, "temperature": 0.2,
                         "stream_options": {"include_usage": True}}
+                if tools:
+                    body["tools"] = tools
                 async with client.stream("POST", f"{BASE_URL}/chat/completions", json=body,
                                          headers={"Authorization": f"Bearer {API_KEY}"}) as r:
                     if r.status_code == 200:

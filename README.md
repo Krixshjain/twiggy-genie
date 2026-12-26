@@ -2,6 +2,9 @@
 
 Order food from any AI assistant over MCP. Built with FastAPI, the official MCP Python SDK and Postgres.
 
+**Live:** https://twiggy-genie-616v.onrender.com | **MCP:** https://twiggy-genie-616v.onrender.com/mcp |
+**Design:** [ARCHITECTURE.md](ARCHITECTURE.md)
+
 Open the live link, create an account and chat with Genie. It streams replies, shows every tool call, and supports
 voice (Chrome or Edge), Hinglish, live order tracking and "my usual".
 
@@ -10,12 +13,12 @@ voice (Chrome or Edge), Hinglish, live order tracking and "my usual".
 1. Get a test token:
 
 ```bash
-curl -X POST https://YOUR-APP.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-616v.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 ```
 
-2. Connect any Streamable HTTP client to `https://YOUR-APP.onrender.com/mcp` with the header
+2. Connect any Streamable HTTP client to `https://twiggy-genie-616v.onrender.com/mcp` with the header
    `Authorization: Bearer YOUR_TOKEN`. For MCP Inspector, run `npx @modelcontextprotocol/inspector`.
 
 Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `update_cart_item`, `view_cart`, `preview_order`,
@@ -30,6 +33,21 @@ pip install -r requirements-dev.txt
 uvicorn app.main:app --reload    # uses a local SQLite file unless DATABASE_URL is set
 pytest
 ```
+
+## Evals
+
+`evals/run_evals.py` runs all 40 sample intents against a live server, one fresh user each, and checks carts against the
+dataset rather than trusting the agent. If a city does not sell the dish, saying so honestly counts as success.
+
+```bash
+python evals/run_evals.py --base https://twiggy-genie-616v.onrender.com
+```
+
+It can also be started from the Actions tab ("Evals"). Latest run:
+
+<!-- evals:start -->
+Not run yet.
+<!-- evals:end -->
 
 ## Settings
 
