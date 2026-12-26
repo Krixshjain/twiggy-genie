@@ -23,6 +23,7 @@ written there holds for every client.
 | `mcp_server.py` | Typed MCP tools, and token checks |
 | `genie.py` | The agent: decides when to ask, act and confirm |
 | `llm.py` | Streaming calls to any OpenAI-compatible LLM, with a fallback model |
+| `static/` | The web page: plain HTML, CSS and JavaScript modules, no build step |
 | `auth.py`, `db.py`, `seed.py`, `main.py` | Accounts, tables, dataset loading, HTTP routes |
 
 ## Why the confirmation id lives in code
