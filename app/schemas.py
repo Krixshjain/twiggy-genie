@@ -1,7 +1,7 @@
 """Typed inputs and outputs, shared by the REST API and the MCP tools."""
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Status = Literal["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"]
 
@@ -10,11 +10,16 @@ class Profile(BaseModel):
     diet: str = "nonveg"
     allergens: list[str] = []
     city: str = "Bengaluru"
-    budget: int = Field(500, ge=1)
+    budget: int = Field(500, ge=0)
     address: str | None = None
     name: str = "Guest"
     lat: float | None = Field(None, ge=-90, le=90)
     lng: float | None = Field(None, ge=-180, le=180)
+
+    @model_validator(mode="before")
+    @classmethod
+    def treat_null_as_missing(cls, data):
+        return {k: v for k, v in data.items() if v is not None} if isinstance(data, dict) else data
 
 
 class Signup(Profile):
