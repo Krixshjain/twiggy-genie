@@ -72,4 +72,5 @@ ETA = the slowest dish's preparation time + distance x 1.3 at 25 km/h.
 | "Something nice" was ordered straight away | Code now withholds the tools for vague messages |
 | "Make it two" was undone because the LLM reused an old price limit | Only a limit in the current message is enforced |
 | Paneer biryani was silently replaced when Pune had none | The prompt requires naming the alternative, and the last step has no tools, so it must explain |
+| First eval run scored 39/40, but reading the replies showed invented restaurants and one empty answer | Search returns real suggestions when nothing matches, empty replies are retried, and the eval now fails both cases |
 | English messages were answered in Hinglish | Explicit rule to match the latest message |
