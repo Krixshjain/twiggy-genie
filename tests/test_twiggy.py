@@ -99,7 +99,9 @@ def test_search_does_not_confuse_restaurant_names_with_dishes(user):
     assert "No exact match" in user(city="Delhi")("search_restaurants", query="chicken biryani")["note"]
     r = user(city="Mumbai")("search_restaurants", query="chicken biryani")
     assert all("Chicken Biryani" in d["name"] for x in r["restaurants"] for d in x["top_dishes"])
-    assert "Nothing" in user()("search_restaurants", query="Spice House 7")["note"]
+    r = user(diet="veg")("search_restaurants", query="Spice House 7")
+    assert r["restaurants"] == [] and "Nothing" in r["note"]
+    assert r["suggestions"] and all(d["veg_type"] == "veg" for x in r["suggestions"] for d in x["top_dishes"])
 
 
 def test_injected_descriptions_never_reach_the_agent(user, http):
