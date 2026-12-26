@@ -30,7 +30,8 @@ written there holds for every client.
 A prompt is a request; the LLM may ignore it or be tricked. So `place_order` needs an id that only `preview_order` can
 create. The id is random, belongs to one user, expires in 10 minutes and works once. It stores a hash of the dishes,
 quantities, prices and address, so changing the cart after the preview makes it useless. Using it is one atomic
-`UPDATE ... WHERE used_at IS NULL`, so two simultaneous requests cannot both order.
+`UPDATE ... WHERE used_at IS NULL`, so two simultaneous requests cannot both order. Cart and order changes also lock the user's row, so two different
+confirmations for the same cart cannot both be used.
 
 Above ₹2,000 the first `place_order` does not order. It returns a second id, to be used after a second yes.
 
