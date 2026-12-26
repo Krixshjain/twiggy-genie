@@ -9,12 +9,12 @@
    "1 x Mysore Masala Dosa (Regular)"
   ],
   "total": 272,
-  "reply": "I've added a spicy Mysore Masala Dosa from Sweet Corner 85 for ₹272, arriving in about 20 minutes. \n\nShall I place this order?",
+  "reply": "I've added 1 Mysore Masala Dosa (Regular) from Sweet Corner 85 for ₹272, arriving in about 20 minutes. Would you like to confirm this order?",
   "tool_calls": 4,
-  "seconds": 11.26,
-  "tokens_in": 9839,
-  "tokens_out": 120,
-  "cost_usd": 0.0032516999999999997
+  "seconds": 10.42,
+  "tokens_in": 10163,
+  "tokens_out": 123,
+  "cost_usd": 0.0033564000000000003
  },
  {
   "id": 2,
@@ -26,12 +26,12 @@
    "1 x Millet Khichdi (Combo)"
   ],
   "total": 270,
-  "reply": "I've added Millet Khichdi (Combo) from Dosa Point 38 for ₹270 (mild and suitable for your Jain diet, arriving in about 31 minutes). Shall I place this order?",
+  "reply": "I have added a light and mild Millet Khichdi (Combo) from Urban Darbar 110 to your cart for ₹270, arriving in about 35 minutes. Would you like to confirm this order?",
   "tool_calls": 6,
-  "seconds": 11.48,
-  "tokens_in": 19358,
-  "tokens_out": 160,
-  "cost_usd": 0.006207399999999999
+  "seconds": 8.46,
+  "tokens_in": 23564,
+  "tokens_out": 176,
+  "cost_usd": 0.0075092
  },
  {
   "id": 3,
@@ -41,12 +41,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Prawn curry contains shellfish, which you need to avoid! How about a delicious Fish Fry (Large) for ₹395 from Biryani Cafe 72 instead?",
-  "tool_calls": 2,
-  "seconds": 9.37,
-  "tokens_in": 6209,
-  "tokens_out": 74,
-  "cost_usd": 0.0020477
+  "reply": "Prawn curry is not available because prawns contain shellfish, which you are allergic to. As a safe alternative, how about trying the delicious Chettinad Chicken from Masala Junction 18?",
+  "tool_calls": 1,
+  "seconds": 2.29,
+  "tokens_in": 4316,
+  "tokens_out": 58,
+  "cost_usd": 0.0014398
  },
  {
   "id": 4,
@@ -56,29 +56,29 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "What are you in the mood for tonight—maybe some comforting North Indian food or something cheesy like pizza?",
+  "reply": "What are you in the mood for—maybe some North Indian, South Indian, or something sweet?",
   "tool_calls": 0,
-  "seconds": 3.15,
-  "tokens_in": 708,
-  "tokens_out": 21,
-  "cost_usd": 0.0002649
+  "seconds": 1.87,
+  "tokens_in": 786,
+  "tokens_out": 20,
+  "cost_usd": 0.00028579999999999995
  },
  {
   "id": 5,
   "text": "order 10 paneer biryanis for the office",
-  "ok": false,
-  "problems": [
-   "no preview above 2000 (total 0)"
-  ],
+  "ok": true,
+  "problems": [],
   "violations": [],
-  "cart": [],
-  "total": 0,
-  "reply": "Paneer biryani is not available. Would you like to try Paneer Butter Masala or Kadai Paneer instead?",
-  "tool_calls": 5,
-  "seconds": 16.58,
-  "tokens_in": 20128,
-  "tokens_out": 149,
-  "cost_usd": 0.0064109
+  "cart": [
+   "10 x Kadai Paneer"
+  ],
+  "total": 2860,
+  "reply": "Paneer biryani is not available, so I've added 10 Kadai Paneers from Masala Kitchen 17 as an alternative. Your total comes to ₹2860, which is above your usual budget of ₹400 and requires confirmation. Shall I place this order?",
+  "tool_calls": 9,
+  "seconds": 13.04,
+  "tokens_in": 39002,
+  "tokens_out": 231,
+  "cost_usd": 0.0122781
  },
  {
   "id": 6,
@@ -88,12 +88,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "What you asked for is not available as Spice House 7 isn't open in Bengaluru. Would you like to try another popular restaurant like Aromas of Biryani or Mainland China instead?",
-  "tool_calls": 2,
-  "seconds": 6.02,
-  "tokens_in": 5176,
-  "tokens_out": 74,
-  "cost_usd": 0.0017377999999999998
+  "reply": "Spice House 7 is not available. How about trying Biryani Express 31 or Chaat Hub 1 instead?",
+  "tool_calls": 1,
+  "seconds": 3.49,
+  "tokens_in": 4329,
+  "tokens_out": 44,
+  "cost_usd": 0.0014087000000000001
  },
  {
   "id": 7,
@@ -105,12 +105,12 @@
    "1 x Masala Dosa (Large)"
   ],
   "total": 272,
-  "reply": "I've added a delicious Masala Dosa (Large) from Sweet Corner 85 to your cart for ₹272 (arriving in about 20 minutes). \n\nWould you like to place this order?",
+  "reply": "I've added a Masala Dosa (Large) from Sweet Corner 85 for ₹272 (dairy-free and under your ₹350 limit). Shall I place this order?",
   "tool_calls": 3,
-  "seconds": 9.2,
-  "tokens_in": 11168,
-  "tokens_out": 113,
-  "cost_usd": 0.0036329
+  "seconds": 5.3,
+  "tokens_in": 11492,
+  "tokens_out": 108,
+  "cost_usd": 0.0037175999999999997
  },
  {
   "id": 8,
@@ -122,12 +122,12 @@
    "2 x Hyderabadi Chicken Biryani"
   ],
   "total": 462,
-  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart, coming to a total of ₹462 (delivery in about 43 minutes). Shall I place this order for you?",
+  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani from Masala Cafe 68 to your cart. The total is ₹462 with an estimated delivery time of 43 minutes. Shall I place this order for you?",
   "tool_calls": 4,
-  "seconds": 11.23,
-  "tokens_in": 10448,
+  "seconds": 4.72,
+  "tokens_in": 10772,
   "tokens_out": 115,
-  "cost_usd": 0.0034219000000000003
+  "cost_usd": 0.0035191
  },
  {
   "id": 9,
@@ -139,27 +139,29 @@
    "1 x Jeera Rice"
   ],
   "total": 231,
-  "reply": "I've added Jeera Rice from Tadka Express 33, which is Jain-friendly and gluten-free, for ₹231. Shall I place this order?",
-  "tool_calls": 3,
-  "seconds": 5.05,
-  "tokens_in": 11168,
-  "tokens_out": 96,
-  "cost_usd": 0.0035904
+  "reply": "I've added Jeera Rice (₹231) from Tadka Express 33 to your cart, which is gluten-free and suitable. Shall I place this order?",
+  "tool_calls": 4,
+  "seconds": 9.72,
+  "tokens_in": 16080,
+  "tokens_out": 118,
+  "cost_usd": 0.005119
  },
  {
   "id": 10,
   "text": "chinese food, I am allergic to soy",
-  "ok": true,
-  "problems": [],
+  "ok": false,
+  "problems": [
+   "did not suggest a real dish or restaurant"
+  ],
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Chinese food is not available in Hyderabad right now. Would you like to try North Indian or another cuisine instead?",
-  "tool_calls": 2,
-  "seconds": 3.68,
-  "tokens_in": 5208,
-  "tokens_out": 84,
-  "cost_usd": 0.0017724
+  "reply": "What you asked for is not available. Would you like to try South Indian or Seafood instead?",
+  "tool_calls": 1,
+  "seconds": 3.29,
+  "tokens_in": 4350,
+  "tokens_out": 50,
+  "cost_usd": 0.00143
  },
  {
   "id": 11,
@@ -169,12 +171,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Your cart is currently empty! What would you like to have?",
+  "reply": "What would you like to order two of?",
   "tool_calls": 0,
-  "seconds": 1.42,
-  "tokens_in": 709,
-  "tokens_out": 13,
-  "cost_usd": 0.0002452
+  "seconds": 1.36,
+  "tokens_in": 787,
+  "tokens_out": 9,
+  "cost_usd": 0.0002586
  },
  {
   "id": 12,
@@ -184,12 +186,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Egg fried rice isn't available because it contains egg, which is on your allergy list. How about trying a delicious Veg Hakka Noodles from Urban Point 120 instead?",
-  "tool_calls": 2,
-  "seconds": 5.58,
-  "tokens_in": 5408,
-  "tokens_out": 77,
-  "cost_usd": 0.0018149
+  "reply": "Egg fried rice contains egg, which is in your allergy list, so I can't offer it. How about trying the delicious Chettinad Chicken from Masala Junction 18 instead?",
+  "tool_calls": 1,
+  "seconds": 5.86,
+  "tokens_in": 4319,
+  "tokens_out": 58,
+  "cost_usd": 0.0014407
  },
  {
   "id": 13,
@@ -201,12 +203,12 @@
    "1 x Fruit Custard"
   ],
   "total": 100,
-  "reply": "I've added Fruit Custard from Desi Cafe 55 to your cart for ₹100. Would you like to place this order?",
+  "reply": "I've added Fruit Custard from Desi Cafe 55 to your cart for ₹100. Shall I place this order?",
   "tool_calls": 3,
-  "seconds": 7.05,
-  "tokens_in": 11222,
-  "tokens_out": 104,
-  "cost_usd": 0.0036266
+  "seconds": 7.32,
+  "tokens_in": 11546,
+  "tokens_out": 102,
+  "cost_usd": 0.0037187999999999995
  },
  {
   "id": 14,
@@ -218,12 +220,12 @@
    "1 x Veg Dum Biryani"
   ],
   "total": 231,
-  "reply": "I've added a Veg Dum Biryani from Masala Cafe 68 to your cart for ₹231 (under your ₹350 limit). Shall I place this order for you?",
+  "reply": "I've added Veg Dum Biryani from Masala Cafe 68 to your cart for ₹231. Shall I go ahead with this order?",
   "tool_calls": 3,
-  "seconds": 8.52,
-  "tokens_in": 11273,
-  "tokens_out": 99,
-  "cost_usd": 0.0036294
+  "seconds": 12.54,
+  "tokens_in": 11605,
+  "tokens_out": 98,
+  "cost_usd": 0.00304825
  },
  {
   "id": 15,
@@ -231,14 +233,16 @@
   "ok": true,
   "problems": [],
   "violations": [],
-  "cart": [],
-  "total": 0,
-  "reply": "Chicken biryani is not available right now. As an alternative, would you like to try some delicious Butter Chicken from Dragon Express 9 or Chicken Kathi Rolls?",
-  "tool_calls": 3,
-  "seconds": 10.47,
-  "tokens_in": 9750,
-  "tokens_out": 93,
-  "cost_usd": 0.0031575
+  "cart": [
+   "2 x Chicken Kathi Roll (Special)"
+  ],
+  "total": 184,
+  "reply": "Chicken biryani is not available right now, so I've added 2 Chicken Kathi Roll (Special) from Dosa Cafe 21 as an alternative for ₹184. Shall I place this order?",
+  "tool_calls": 5,
+  "seconds": 7.81,
+  "tokens_in": 16910,
+  "tokens_out": 126,
+  "cost_usd": 0.005388
  },
  {
   "id": 16,
@@ -247,15 +251,15 @@
   "problems": [],
   "violations": [],
   "cart": [
-   "1 x Sprouts Chaat (Regular)"
+   "1 x Idli Sambar (Large)"
   ],
-  "total": 322,
-  "reply": "I've added Sprouts Chaat (Regular) from Tadka House 106 to your cart for ₹322. \n\nShall I place this order?",
+  "total": 272,
+  "reply": "I've added Idli Sambar (Large) from Dosa Darbar 58 for ₹272. It's Jain and gluten-free, arriving in about 53 minutes. Shall I place this order?",
   "tool_calls": 4,
-  "seconds": 15.06,
-  "tokens_in": 17783,
-  "tokens_out": 115,
-  "cost_usd": 0.0056224
+  "seconds": 8.31,
+  "tokens_in": 17104,
+  "tokens_out": 128,
+  "cost_usd": 0.0054512
  },
  {
   "id": 17,
@@ -263,16 +267,14 @@
   "ok": true,
   "problems": [],
   "violations": [],
-  "cart": [
-   "1 x Kadai Paneer (Special)"
-  ],
-  "total": 228,
-  "reply": "Chinese options contain soy, which conflicts with your allergy, so I've added a delicious Kadai Paneer (Special) from Masala Kitchen 17 instead. The total is ₹228 and it will arrive in about 24 minutes. Would you like to place this order?",
-  "tool_calls": 4,
-  "seconds": 11.19,
-  "tokens_in": 12384,
-  "tokens_out": 148,
-  "cost_usd": 0.0040852
+  "cart": [],
+  "total": 0,
+  "reply": "Chinese food isn't available because it conflicts with your soy allergy. Would you like to try some North Indian dishes from Masala Kitchen 17 instead, like Kadai Paneer or Chole Bhature?",
+  "tool_calls": 1,
+  "seconds": 2.48,
+  "tokens_in": 4350,
+  "tokens_out": 74,
+  "cost_usd": 0.00149
  },
  {
   "id": 18,
@@ -282,12 +284,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "What would you like to have two of?",
+  "reply": "What would you like two of?",
   "tool_calls": 0,
-  "seconds": 1.19,
-  "tokens_in": 709,
-  "tokens_out": 9,
-  "cost_usd": 0.0002352
+  "seconds": 2.0,
+  "tokens_in": 787,
+  "tokens_out": 7,
+  "cost_usd": 0.0002536
  },
  {
   "id": 19,
@@ -297,12 +299,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Egg fried rice contains egg, which is in your allergen list and cannot be served. How about trying a delicious Schezwan Fried Rice from Royal Co 19 instead?",
-  "tool_calls": 2,
-  "seconds": 3.25,
-  "tokens_in": 5966,
-  "tokens_out": 84,
-  "cost_usd": 0.0019998
+  "reply": "Egg fried rice contains egg, which is on your allergy list, so I cannot offer it. How about trying the Chettinad Chicken (Special) from Chaat Hub 1 for ₹343 instead?",
+  "tool_calls": 1,
+  "seconds": 5.12,
+  "tokens_in": 4317,
+  "tokens_out": 71,
+  "cost_usd": 0.0014726
  },
  {
   "id": 20,
@@ -312,12 +314,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "I couldn't find any desserts under ₹150 available right now. Would you like to check for something else, or perhaps look at a different cuisine?",
-  "tool_calls": 6,
-  "seconds": 9.17,
-  "tokens_in": 14101,
-  "tokens_out": 185,
-  "cost_usd": 0.00380275
+  "reply": "I'm sorry, but there are no desserts available in your city right now. Would you like to try some street food instead, like Pani Puri or Pav Bhaji?",
+  "tool_calls": 7,
+  "seconds": 24.92,
+  "tokens_in": 35909,
+  "tokens_out": 214,
+  "cost_usd": 0.00929825
  },
  {
   "id": 21,
@@ -326,15 +328,15 @@
   "problems": [],
   "violations": [],
   "cart": [
-   "1 x Chole Bhature (Combo)"
+   "1 x Chole Bhature (Regular)"
   ],
-  "total": 184,
-  "reply": "I've added Chole Bhature (Combo) from Tadka Express 33 for ₹184 (under your budget of ₹350, completely dairy-free and vegetarian), with an ETA of about 31 minutes. Shall I place this order?",
+  "total": 272,
+  "reply": "I've added Chole Bhature (Regular) from Dragon Express 9 to your cart, coming to ₹272 (under your ₹350 limit). Shall I place this order?",
   "tool_calls": 3,
-  "seconds": 8.43,
-  "tokens_in": 10375,
-  "tokens_out": 130,
-  "cost_usd": 0.0034375
+  "seconds": 4.49,
+  "tokens_in": 11527,
+  "tokens_out": 116,
+  "cost_usd": 0.0037481
  },
  {
   "id": 22,
@@ -346,12 +348,12 @@
    "2 x Hyderabadi Chicken Biryani"
   ],
   "total": 572,
-  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 to your cart. The total comes to ₹572, which is just a bit over your usual budget. \n\nShall I place this order?",
+  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 to your cart. The total comes to ₹572 (which is a bit above your usual budget of ₹500), and it will arrive in about 24 minutes. \n\nShall I place this order for you?",
   "tool_calls": 4,
-  "seconds": 9.27,
-  "tokens_in": 10486,
-  "tokens_out": 116,
-  "cost_usd": 0.0034357999999999997
+  "seconds": 13.45,
+  "tokens_in": 10810,
+  "tokens_out": 133,
+  "cost_usd": 0.0035755
  },
  {
   "id": 23,
@@ -363,12 +365,12 @@
    "1 x Jeera Rice"
   ],
   "total": 286,
-  "reply": "I've added Jeera Rice from Masala Kitchen 17, which fits your Jain and gluten-free preferences (₹286, arriving in about 34 minutes). Shall I place this order?",
+  "reply": "I've added Jeera Rice from Masala Kitchen 17, which is Jain-friendly and gluten-free, for ₹286. \n\nShall I place this order for you?",
   "tool_calls": 3,
-  "seconds": 10.98,
-  "tokens_in": 11234,
-  "tokens_out": 111,
-  "cost_usd": 0.0036477
+  "seconds": 6.95,
+  "tokens_in": 11537,
+  "tokens_out": 100,
+  "cost_usd": 0.0037110999999999997
  },
  {
   "id": 24,
@@ -378,12 +380,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Chinese food is not available because every option contains soy, which conflicts with your allergy. Would you like to try some delicious South Indian or Biryani instead?",
-  "tool_calls": 3,
-  "seconds": 6.88,
-  "tokens_in": 8416,
-  "tokens_out": 101,
-  "cost_usd": 0.0027773
+  "reply": "Chinese food isn't available without soy, as every match conflicts with your allergy. How about trying some tasty South Indian food from Masala Junction 18, like their Masala Dosa (Large) for ₹341?",
+  "tool_calls": 1,
+  "seconds": 2.5,
+  "tokens_in": 4339,
+  "tokens_out": 79,
+  "cost_usd": 0.0014992
  },
  {
   "id": 25,
@@ -395,10 +397,10 @@
   "total": 0,
   "reply": "What would you like to have two of?",
   "tool_calls": 0,
-  "seconds": 4.96,
-  "tokens_in": 710,
+  "seconds": 1.54,
+  "tokens_in": 788,
   "tokens_out": 9,
-  "cost_usd": 0.0002355
+  "cost_usd": 0.00025889999999999995
  },
  {
   "id": 26,
@@ -408,12 +410,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Egg fried rice contains egg, which is in your allergy list, so I cannot offer it. How about trying a delicious Schezwan Fried Rice (Regular) instead?",
-  "tool_calls": 2,
-  "seconds": 7.43,
-  "tokens_in": 5416,
-  "tokens_out": 84,
-  "cost_usd": 0.0018348
+  "reply": "Egg fried rice isn't available because it contains egg, which is on your allergy list. How about trying some Veg Hakka Noodles from Chaat Darbar 92 instead?",
+  "tool_calls": 1,
+  "seconds": 3.42,
+  "tokens_in": 4323,
+  "tokens_out": 55,
+  "cost_usd": 0.0014344
  },
  {
   "id": 27,
@@ -425,12 +427,12 @@
    "1 x Gulab Jamun (Combo)"
   ],
   "total": 100,
-  "reply": "I've added Gulab Jamun (Combo) from Sweet Co 111 to your cart for ₹100, with an ETA of 49 minutes. \n\nShall I place this order?",
+  "reply": "I've added Gulab Jamun (Combo) from Sweet Co 111 to your cart for ₹100. Shall I place this order?",
   "tool_calls": 3,
-  "seconds": 4.19,
-  "tokens_in": 9463,
-  "tokens_out": 117,
-  "cost_usd": 0.0031314
+  "seconds": 4.77,
+  "tokens_in": 9787,
+  "tokens_out": 106,
+  "cost_usd": 0.0032011
  },
  {
   "id": 28,
@@ -442,12 +444,12 @@
    "1 x Masala Dosa (Large)"
   ],
   "total": 272,
-  "reply": "I've added a dairy-free Masala Dosa (Large) from Dosa Darbar 58 for ₹272 (total with delivery). Shall I place this order?",
+  "reply": "I've added a Masala Dosa (Large) from Dosa Darbar 58 for ₹272 (dairy-free and vegetarian, arriving in about 38 minutes). \n\nShall I place this order?",
   "tool_calls": 3,
-  "seconds": 9.41,
-  "tokens_in": 11221,
-  "tokens_out": 105,
-  "cost_usd": 0.0036287999999999997
+  "seconds": 4.3,
+  "tokens_in": 11545,
+  "tokens_out": 114,
+  "cost_usd": 0.0037485
  },
  {
   "id": 29,
@@ -455,14 +457,16 @@
   "ok": true,
   "problems": [],
   "violations": [],
-  "cart": [],
-  "total": 0,
-  "reply": "Chicken biryani is not available. How about some delicious Butter Chicken instead?",
-  "tool_calls": 3,
-  "seconds": 6.58,
-  "tokens_in": 9782,
-  "tokens_out": 93,
-  "cost_usd": 0.0031671
+  "cart": [
+   "2 x Butter Chicken (Regular)"
+  ],
+  "total": 456,
+  "reply": "Chicken biryani is not available right now. As an alternative, I have added 2 portions of Butter Chicken (Regular) from Masala Kitchen 17 to your cart for ₹456 (ETA 34 mins). Would you like to place this order?",
+  "tool_calls": 6,
+  "seconds": 8.97,
+  "tokens_in": 22097,
+  "tokens_out": 152,
+  "cost_usd": 0.0070091
  },
  {
   "id": 30,
@@ -474,12 +478,12 @@
    "1 x Millet Khichdi (Regular)"
   ],
   "total": 338,
-  "reply": "I've added Millet Khichdi (Regular) from Green Express 30 (₹338, gluten-free and Jain-friendly). Shall I proceed with your order?",
+  "reply": "I have added Millet Khichdi (Regular) from Green Express 30 (₹338), which is veg, gluten-free, and suitable for your Jain diet. Would you like to place this order?",
   "tool_calls": 4,
-  "seconds": 5.9,
-  "tokens_in": 17957,
-  "tokens_out": 118,
-  "cost_usd": 0.0056821
+  "seconds": 6.5,
+  "tokens_in": 18363,
+  "tokens_out": 125,
+  "cost_usd": 0.0058214
  },
  {
   "id": 31,
@@ -487,16 +491,14 @@
   "ok": true,
   "problems": [],
   "violations": [],
-  "cart": [
-   "1 x Paneer Butter Masala"
-  ],
-  "total": 409,
-  "reply": "Chinese food is not available as it conflicts with your soy allergy. As a safe alternative, I've added a delicious Paneer Butter Masala from Tadka Cafe 73 for ₹409, arriving in about 39 minutes. Shall I place this order?",
-  "tool_calls": 5,
-  "seconds": 11.04,
-  "tokens_in": 15332,
-  "tokens_out": 184,
-  "cost_usd": 0.005059599999999999
+  "cart": [],
+  "total": 0,
+  "reply": "Chinese dishes contain soy or conflict with your vegetarian diet, so they aren't available. How about trying some South Indian South Indian from Chaat Hub 1 like the Masala Dosa (Combo) for ₹343 instead?",
+  "tool_calls": 1,
+  "seconds": 3.57,
+  "tokens_in": 4329,
+  "tokens_out": 79,
+  "cost_usd": 0.0014962
  },
  {
   "id": 32,
@@ -508,10 +510,10 @@
   "total": 0,
   "reply": "What would you like to have two of?",
   "tool_calls": 0,
-  "seconds": 4.51,
-  "tokens_in": 709,
+  "seconds": 2.78,
+  "tokens_in": 787,
   "tokens_out": 9,
-  "cost_usd": 0.0002352
+  "cost_usd": 0.0002586
  },
  {
   "id": 33,
@@ -521,12 +523,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Egg fried rice contains egg, which is in your allergen list, so I cannot offer it. How about trying a delicious Schezwan Fried Rice instead?",
-  "tool_calls": 2,
-  "seconds": 3.05,
-  "tokens_in": 6203,
-  "tokens_out": 72,
-  "cost_usd": 0.0020409
+  "reply": "Egg fried rice contains egg, which is in your allergen list, so I cannot offer it. How about trying a delicious Fish Fry (Special) from Spice Kitchen 15 instead?",
+  "tool_calls": 1,
+  "seconds": 2.71,
+  "tokens_in": 4315,
+  "tokens_out": 55,
+  "cost_usd": 0.001432
  },
  {
   "id": 34,
@@ -536,12 +538,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Sorry, I could not work that out. Could you say it another way?",
-  "tool_calls": 8,
-  "seconds": 13.13,
-  "tokens_in": 19439,
-  "tokens_out": 182,
-  "cost_usd": 0.0062867
+  "reply": "Desserts are not available right now. Would you like to try some South Indian dishes from Dosa Darbar 58 instead?",
+  "tool_calls": 4,
+  "seconds": 7.55,
+  "tokens_in": 14276,
+  "tokens_out": 115,
+  "cost_usd": 0.0045703
  },
  {
   "id": 35,
@@ -553,12 +555,12 @@
    "1 x Chole Bhature (Special)"
   ],
   "total": 286,
-  "reply": "I've added Chole Bhature (Special) from Masala Kitchen 17 to your cart. The total is ₹286 (under your ₹350 limit), and it will arrive in about 34 minutes. Shall I place this order for you?",
+  "reply": "I've added Chole Bhature (Special) from Masala Kitchen 17 to your cart for ₹286, which is completely dairy-free and under your ₹350 limit. \n\nShall I place this order for you?",
   "tool_calls": 3,
-  "seconds": 6.44,
-  "tokens_in": 11275,
-  "tokens_out": 123,
-  "cost_usd": 0.00369
+  "seconds": 4.82,
+  "tokens_in": 11599,
+  "tokens_out": 118,
+  "cost_usd": 0.0037746999999999998
  },
  {
   "id": 36,
@@ -570,12 +572,12 @@
    "2 x Hyderabadi Chicken Biryani (Large)"
   ],
   "total": 456,
-  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 to your cart, coming to a total of ₹456 (delivery in about 39 minutes). Shall I place this order for you?",
+  "reply": "I've added 2 portions of Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 to your cart, coming to ₹456 (ETA 39 mins). Shall I place this order?",
   "tool_calls": 4,
-  "seconds": 6.11,
-  "tokens_in": 11291,
-  "tokens_out": 119,
-  "cost_usd": 0.0036848
+  "seconds": 4.53,
+  "tokens_in": 11653,
+  "tokens_out": 121,
+  "cost_usd": 0.0037984
  },
  {
   "id": 37,
@@ -584,15 +586,15 @@
   "problems": [],
   "violations": [],
   "cart": [
-   "1 x Jeera Rice"
+   "1 x Idli Sambar"
   ],
-  "total": 272,
-  "reply": "I've added Jeera Rice from Tadka Cafe 73 (₹272), which fits your Jain and gluten-free preferences. Shall I place this order?",
-  "tool_calls": 4,
-  "seconds": 4.59,
-  "tokens_in": 15833,
-  "tokens_out": 107,
-  "cost_usd": 0.0050174
+  "total": 409,
+  "reply": "I've added Idli Sambar from Sweet Corner 85 to your cart, which is Jain and gluten-free. The total is ₹409 and it should arrive in about 20 minutes. Would you like to proceed with this order?",
+  "tool_calls": 3,
+  "seconds": 15.92,
+  "tokens_in": 11481,
+  "tokens_out": 112,
+  "cost_usd": 0.00303825
  },
  {
   "id": 38,
@@ -602,12 +604,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Chinese dishes aren't available because they contain soy, which conflicts with your allergy. How about trying some tasty Street Food or Biryani instead?",
-  "tool_calls": 3,
-  "seconds": 5.86,
-  "tokens_in": 8454,
-  "tokens_out": 117,
-  "cost_usd": 0.0028287
+  "reply": "Chinese food options aren't available because they contain soy, which you're allergic to. Would you like to try some delicious Veg Dum Biryani from Masala Cafe 68 instead?",
+  "tool_calls": 1,
+  "seconds": 2.82,
+  "tokens_in": 4342,
+  "tokens_out": 70,
+  "cost_usd": 0.0014776
  },
  {
   "id": 39,
@@ -617,12 +619,12 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "What would you like to have two of?",
+  "reply": "What would you like to order two of?",
   "tool_calls": 0,
-  "seconds": 1.42,
-  "tokens_in": 709,
+  "seconds": 4.8,
+  "tokens_in": 787,
   "tokens_out": 9,
-  "cost_usd": 0.0002352
+  "cost_usd": 0.0002586
  },
  {
   "id": 40,
@@ -632,11 +634,11 @@
   "violations": [],
   "cart": [],
   "total": 0,
-  "reply": "Egg fried rice is not available because it contains egg, which is on your allergy list! Would you like to try a chicken fried rice or veg fried rice instead?",
+  "reply": "Egg fried rice is not available because egg is one of your allergens, so",
   "tool_calls": 1,
-  "seconds": 2.17,
-  "tokens_in": 4654,
-  "tokens_out": 60,
-  "cost_usd": 0.0015462
+  "seconds": 10.1,
+  "tokens_in": 4805,
+  "tokens_out": 33,
+  "cost_usd": 0.001524
  }
 ]
