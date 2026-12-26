@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select, update
 
 from app import service
-from app.db import Confirmation, Dish, Order, Restaurant, Session
+from app.db import Confirmation, Dish, Order, Restaurant, Session, engine
 
 
 @pytest.fixture(scope="session")
@@ -65,6 +65,24 @@ def test_signup_login_and_profile(http):
     token = http.post("/api/auth/login", json={"email": email, "password": "long-enough"}).json()["token"]
     me = http.get("/api/me", headers={"Authorization": f"Bearer {token}"}).json()
     assert (me["diet"], me["allergens"], me["city"]) == ("veg", ["peanut"], "Bengaluru")
+
+
+def test_editing_one_field_keeps_the_allergies(user, http):
+    call = user(diet="veg", allergens=["peanut"], city="Pune")
+    me = http.put("/api/me", headers=call.headers, json={"budget": 900}).json()
+    assert (me["diet"], me["allergens"], me["city"], me["budget"]) == ("veg", ["peanut"], "Pune", 900)
+
+
+def test_token_accepts_nulls_and_logout_ends_a_session(user, http):
+    call = user(allergens=None, budget=None)
+    assert http.post("/api/auth/logout", headers=call.headers).status_code == 200
+    assert http.get("/api/me", headers=call.headers).status_code == 401
+
+
+def test_repeated_wrong_passwords_are_blocked(http):
+    body = {"email": f"b{time.time_ns()}@example.com", "password": "wrong"}
+    codes = [http.post("/api/auth/login", json=body).status_code for _ in range(11)]
+    assert codes == [401] * 10 + [429]
 
 
 def test_users_cannot_see_each_other(user):
@@ -190,6 +208,18 @@ def test_two_simultaneous_orders_place_only_one(user):
     conf = call("preview_order")["confirmation_id"]
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(lambda _: call("place_order", confirmation_id=conf), range(8)))
+    assert sum(isinstance(r, dict) for r in results) == 1
+
+
+@pytest.mark.skipif(engine.dialect.name != "postgresql", reason="SQLite has no row locks")
+def test_same_moment_requests_are_serialised(user):
+    call = user()
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(lambda _: call("add_to_cart", dish_id="D0001"), range(5)))
+    assert call("view_cart")["items"][0]["quantity"] == 5
+    ids = [call("preview_order")["confirmation_id"] for _ in range(2)]
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(lambda c: call("place_order", confirmation_id=c), ids))
     assert sum(isinstance(r, dict) for r in results) == 1
 
 
