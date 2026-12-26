@@ -8,6 +8,32 @@ Order food from any AI assistant over MCP. Built with FastAPI, the official MCP 
 Open the live link, create an account and chat with Genie. It streams replies, shows every tool call, and supports
 voice (Chrome or Edge), Hinglish, live order tracking and "my usual".
 
+## Test logins
+
+| Email | Password | Profile |
+|---|---|---|
+| `veg@demo.twiggy` | `twiggy-demo` | Bengaluru, vegetarian, no peanut |
+| `jain@demo.twiggy` | `twiggy-demo` | Mumbai, Jain |
+| `nonveg@demo.twiggy` | `twiggy-demo` | Chennai, non-vegetarian, no shellfish |
+
+These are shared, so someone else's cart may be open. Sign up for a private account, or use a token as below.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| M1 Auth and profile | Done |
+| M2 Commerce API, filters, ETA, order lifecycle | Done |
+| M3 MCP server, typed schemas, per-user tokens, confirmation id | Done |
+| M4 Genie agent: multi-turn edits, one clarifying question, preview before ordering | Done |
+| M5 Guardrails in code | Done |
+| M6 Evals on all 40 intents | Done, results below |
+| G1 Streaming replies and tool-call trace | Done |
+| G2 Preference memory ("my usual") | Done |
+| G3 Live order tracking (SSE) | Done |
+| Bonus: voice in and out, Hinglish, time-of-day suggestions | Done. Voice needs Chrome or Edge |
+| Bonus: group orders, weather suggestions | Not built |
+
 ## Connect to the MCP server
 
 1. Get a test token:
@@ -45,7 +71,8 @@ Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `update_cart_item`, `vie
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-uvicorn app.main:app --reload    # uses a local SQLite file unless DATABASE_URL is set
+cp .env.example .env             # then add your Gemini key
+uvicorn app.main:app --reload --env-file .env    # uses a local SQLite file unless DATABASE_URL is set
 pytest
 ```
 
