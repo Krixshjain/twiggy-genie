@@ -146,7 +146,7 @@ def build_context(user_id: str, cart: dict, state: dict, asked: bool) -> str:
 # ---------- one user message ----------
 
 async def run_turn(user_id: str, token: str, text: str):
-    """Yields events for the web page: tool_call, tool_result, cart, preview, order, text, error, done."""
+    """Yields events for the web page: tool_call, tool_result, options, cart, preview, order, text, error, done."""
     started = time.time()
     stats = {"llm_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0, "models": []}
     history, state = await run_in_threadpool(load_chat, user_id)
@@ -190,6 +190,7 @@ async def run_turn(user_id: str, token: str, text: str):
                     state["options"] = [{"dish_id": d["dish_id"], "name": d["name"], "price": d["price"],
                                          "spice_level": d["spice_level"], "restaurant": r["name"]}
                                         for r in data["restaurants"] + data["suggestions"] for d in r["top_dishes"]][:12]
+                    events.append({"type": "options", "dishes": picture_cards(data["restaurants"] or data["suggestions"])})
                 return events, data
 
             notes = ""
@@ -293,6 +294,20 @@ async def run_turn(user_id: str, token: str, text: str):
     yield {"type": "done", "seconds": round(time.time() - started, 2), **stats}
 
 
+def picture_cards(restaurants: list[dict]) -> list[dict]:
+    """Up to five different dishes for the page to show, starting with the best one from each restaurant."""
+    cards, seen = [], set()
+    for level in range(3):
+        for r in restaurants:
+            for d in r["top_dishes"][level:level + 1]:
+                base = d["name"].split(" (")[0]
+                if base not in seen and len(cards) < 5:
+                    seen.add(base)
+                    cards.append({**{k: d[k] for k in ("dish_id", "name", "price", "rating", "veg_type")},
+                                  "restaurant": r["name"]})
+    return cards
+
+
 def compact(value):
     """Drop fields the LLM does not need. This cuts tokens, which cuts cost and waiting."""
     skip = {"jain_friendly", "allowed", "blocked_reason", "city", "is_open", "distance_km", "problem"}
@@ -314,7 +329,8 @@ def summarise(name: str, data: dict) -> str:
     if name == "get_menu":
         return f"{data['restaurant']['name']}: {sum(d['allowed'] for d in data['dishes'])} dishes suit you"
     if name in CART_TOOLS or name == "view_cart":
-        return f"{sum(i['quantity'] for i in data['items'])} items, ₹{data['total']}"
+        count = sum(i["quantity"] for i in data["items"])
+        return f"{count} item{'' if count == 1 else 's'}, ₹{data['total']}"
     if name == "preview_order":
         return f"₹{data['cart']['total']}, about {data['cart']['eta_minutes']} min"
     if name == "place_order":
