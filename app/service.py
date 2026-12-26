@@ -22,8 +22,9 @@ IGNORED_WORDS = {"a", "an", "the", "and", "or", "with", "without", "for", "from"
 
 # ---------- helpers ----------
 
-def _user(s, user_id: str) -> User:
-    user = s.get(User, user_id)
+def _user(s, user_id: str, lock: bool = False) -> User:
+    """lock=True makes other cart and order changes by the same user wait until this one is finished."""
+    user = s.get(User, user_id, with_for_update=lock)
     if not user:
         raise RuleError("NOT_FOUND", "User not found.")
     return user
@@ -195,7 +196,7 @@ def view_cart(user_id: str) -> Cart:
 def add_to_cart(user_id: str, dish_id: str, quantity: int = 1, replace_cart: bool = False,
                 exclude_allergens: list[str] | None = None) -> Cart:
     with Session.begin() as s:
-        user, dish = _user(s, user_id), s.get(Dish, dish_id.strip().upper())
+        user, dish = _user(s, user_id, lock=True), s.get(Dish, dish_id.strip().upper())
         if not dish:
             raise RuleError("NOT_FOUND", f"No dish with id {dish_id}.")
         _check_restaurant(s.get(Restaurant, dish.restaurant_id), user)
@@ -225,7 +226,7 @@ def add_to_cart(user_id: str, dish_id: str, quantity: int = 1, replace_cart: boo
 def set_quantity(user_id: str, dish_id: str, quantity: int) -> Cart:
     """Set an exact quantity ("make it two"). Zero removes the dish."""
     with Session.begin() as s:
-        user, item = _user(s, user_id), s.get(CartItem, (user_id, dish_id.strip().upper()))
+        user, item = _user(s, user_id, lock=True), s.get(CartItem, (user_id, dish_id.strip().upper()))
         if not item:
             raise RuleError("NOT_IN_CART", f"{dish_id} is not in the cart.")
         if not 0 <= quantity <= rules.MAX_QUANTITY:
@@ -242,7 +243,7 @@ def set_quantity(user_id: str, dish_id: str, quantity: int) -> Cart:
 
 def preview_order(user_id: str, max_total: int | None = None) -> Preview:
     with Session.begin() as s:
-        user = _user(s, user_id)
+        user = _user(s, user_id, lock=True)
         cart, r = _load_cart(s, user)
         _check_cart(cart, r, user)
         if max_total is not None and cart.total > max_total:
@@ -264,7 +265,7 @@ def preview_order(user_id: str, max_total: int | None = None) -> Preview:
 
 def place_order(user_id: str, confirmation_id: str) -> PlaceResult:
     with Session.begin() as s:
-        user = _user(s, user_id)
+        user = _user(s, user_id, lock=True)
         conf = s.get(Confirmation, confirmation_id)
         if not conf or conf.user_id != user.id:
             raise RuleError("INVALID_CONFIRMATION", "Unknown confirmation id. Call preview_order first.")
@@ -338,6 +339,7 @@ def track_order(user_id: str, order_id: str | None = None) -> OrderOut:
 
 def cancel_order(user_id: str, order_id: str) -> OrderOut:
     with Session.begin() as s:
+        _user(s, user_id, lock=True)
         order, name = _find_order(s, user_id, order_id)
         now = _order_out(order, name)
         if not now.can_cancel:
