@@ -67,14 +67,38 @@ Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `update_cart_item`, `vie
 
 ## Run locally
 
+Prerequisites: Git, Python 3.13 (see `.python-version`), and a Gemini API key for the live Genie chat. Node.js is only
+needed if you want to use MCP Inspector or the Claude Desktop bridge.
+
 ```bash
+git clone https://github.com/Krixshjain/twiggy-genie.git
+cd twiggy-genie
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
-cp .env.example .env             # then add your Gemini key
-uvicorn app.main:app --reload --env-file .env    # uses a local SQLite file unless DATABASE_URL is set
-pytest
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+cp .env.example .env             # Windows PowerShell: Copy-Item .env.example .env
 ```
+
+Fill in `GEMINI_API_KEY` in your local `.env` (or configure `LLM_BASE_URL` and `LLM_API_KEY` for another compatible model).
+See [`.env.example`](.env.example) for the supported settings. Do not commit `.env` or real credentials.
+
+```bash
+python -m uvicorn app.main:app --reload --env-file .env
+```
+
+Open http://localhost:8000. The first startup creates the tables, seeds the bundled dataset, and creates the test logins.
+Without `DATABASE_URL`, it uses a local SQLite database. For PostgreSQL, set `DATABASE_URL` to your own database connection
+string. The local MCP endpoint is `http://localhost:8000/mcp`; use the same test-token instructions above with the local base URL.
+
+In another terminal, with the virtual environment activated, run:
+
+```bash
+python -m pytest -q
+```
+
+The automated tests start their own HTTP server and exercise the real MCP endpoint, with a scripted LLM instead of paid model
+calls. They default to a temporary SQLite database. The PostgreSQL row-lock test is skipped on SQLite; the GitHub Actions
+Tests workflow also runs against an isolated PostgreSQL instance. Never use your production database for local tests.
 
 ## Evals
 
@@ -85,7 +109,8 @@ dataset rather than trusting the agent. If a city does not sell the dish, saying
 python evals/run_evals.py --base https://twiggy-genie-616v.onrender.com
 ```
 
-It can also be started from the Actions tab ("Evals"). Latest run:
+It can also be started from the Actions tab ("Evals"). The saved [results](evals/results.json) and [summary](evals/results.md)
+record the latest live evaluation run (not a guarantee that every future model response will be identical):
 
 <!-- evals:start -->
 Run on 26 Dec 2026, 18:32 UTC against https://twiggy-genie-616v.onrender.com
@@ -114,6 +139,40 @@ Failures:
 | `LLM_BASE_URL`, `LLM_API_KEY` | Optional: use any other OpenAI-compatible service |
 | `PUBLIC_URL` | Live URL. Optional on Render, which provides its own |
 | `SIM_SPEED` | Delivery simulator speed. Default 10: a 40 minute delivery takes 4 minutes |
+
+## AI Usage Log
+
+AI assistance was used throughout development, as permitted by India AI Open. The following records the development and
+verification contributions, including the final documentation audit.
+
+### What AI (Claude) did
+
+- Drafted much of the initial implementation, including FastAPI route structures, MCP tool schemas and handlers,
+  dataset seeding, SQLite/PostgreSQL setup, and the `evals/run_evals.py` scaffold.
+- Helped write the Genie chat UI, tests, MCP client connection examples (MCP Inspector, Cursor and Claude Desktop),
+  and the documentation structure (`README.md` and `ARCHITECTURE.md`).
+- Suggested the fallback model ordering (`LLM_MODELS`) and initial test/evaluation script structure.
+
+### What I (Krish Jain) did
+
+- Set up GitHub, Render, Neon and the model credentials; worked through the deployments, tested sign-up and ordering,
+  and decided what to prioritise against the scoring criteria.
+- Implemented and verified per-user authentication, fresh test-user creation through `/api/eval/token`, and isolation
+  across carts, orders and `/mcp` bearer tokens.
+- Enforced deterministic rules in code: keeping `place_order` away from the LLM until a plain "yes" after a preview,
+  injecting chat allergens and price limits into tool calls, withholding restaurant descriptions to block prompt
+  injections, checking `is_open`, computing distance-based travel time, and gating cancellation before out-for-delivery.
+- Built and ran the delivery simulator (`SIM_SPEED`, default 10) and executed the 40-intent evaluation suite against
+  the live deployment (39/40 passed; zero constraint violations recorded).
+- Investigated the remaining failure (Intent 10, "chinese food, I am allergic to soy") and reviewed the code,
+  environment variables and walkthrough edge cases before submission. This failure remains recorded above.
+
+### What AI (ChatGPT/Codex) did during the submission audit
+
+- Reviewed the existing source and documentation, scanned the cloned Git history for credential patterns, and checked
+  the live application, test logins, token contract and MCP tool schemas.
+- Ran the local SQLite test suite (47 passed, 1 skipped because it requires PostgreSQL) and improved the README setup
+  instructions and AI usage disclosure. No application implementation or recorded evaluation results were changed.
 
 ## Decisions
 
