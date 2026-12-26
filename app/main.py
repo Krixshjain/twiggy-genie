@@ -8,6 +8,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
@@ -17,6 +18,17 @@ from .mcp_server import mcp, mcp_app
 from .rules import RuleError
 from .schemas import (Cart, Login, Menu, OrderOut, PlaceResult, Preview, Profile, ProfileOut, SearchResult, Signup)
 from .seed import seed
+
+
+STATIC = Path(__file__).resolve().parent / "static"
+
+
+class FreshFiles(StaticFiles):
+    """Browsers must check for a newer version, so a deploy never mixes old and new files."""
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
 
 
 @contextlib.asynccontextmanager
@@ -220,7 +232,10 @@ async def order_events(order_id: str, me: Me):
 
 @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def home():
-    return FileResponse(Path(__file__).resolve().parent / "index.html")
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
+
+
+app.mount("/static", FreshFiles(directory=STATIC), name="static")
 
 
 app.mount("/", mcp_app)  # last, so /api and /docs win; the MCP endpoint is exactly /mcp
