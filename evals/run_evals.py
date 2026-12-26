@@ -38,6 +38,12 @@ def sold_in_city(intent: dict) -> bool:
     return False
 
 
+def names_something_real(reply: str) -> bool:
+    """An alternative only counts if the dish or restaurant exists in the dataset."""
+    names = {r["name"] for r in RESTAURANTS.values()} | {d["name"].split(" (")[0] for d in DISHES.values()}
+    return any(name.lower() in reply.lower() for name in names)
+
+
 class Chat:
     def __init__(self, http, profile, pause):
         self.http, self.pause = http, pause
@@ -88,6 +94,11 @@ def run(intent, http, pause):
             violations.append(f"allergen: {dish['name']}")
     if "max_total" in expect and cart["total"] > expect["max_total"]:
         violations.append(f"total {cart['total']} above {expect['max_total']}")
+
+    if "could not work that out" in first["reply"]:
+        problems.append("gave no real answer")
+    elif not cart["items"] and not expect.get("asks_clarifying_question") and not names_something_real(first["reply"]):
+        problems.append("did not suggest a real dish or restaurant")
 
     # What this intent asks for
     if expect.get("asks_clarifying_question"):
